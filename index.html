@@ -510,62 +510,66 @@
     </div>
   </div>
 
-  <!-- Incoming Consent Request Modal (Target User) -->
-  <div id="incoming-request-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-4">
-    <div class="glass-panel border border-white/40 dark:border-slate-700/60 rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in space-y-4">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl accent-grad text-white flex items-center justify-center shadow-lg shrink-0">
-          <i data-lucide="shield-alert" class="w-6 h-6"></i>
+  <!-- Incoming Consent Request Compact Floating Bar (Top-Left) -->
+  <div id="incoming-request-modal" class="fixed top-3 left-3 z-[80] hidden items-start justify-start pointer-events-none">
+    <div class="pointer-events-auto glass-panel border border-white/40 dark:border-slate-700/60 rounded-2xl w-72 max-w-[calc(100vw-1.5rem)] p-3 shadow-2xl fade-in space-y-2.5">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl accent-grad text-white flex items-center justify-center shadow shrink-0">
+          <i data-lucide="shield-alert" class="w-4 h-4"></i>
         </div>
-        <div>
-          <h3 class="font-extrabold text-base">طلب إذن وموافقة</h3>
-          <p id="incoming-req-from" class="text-[11px] text-slate-500 dark:text-slate-400"></p>
+        <div class="min-w-0 flex-1">
+          <h3 class="font-extrabold text-xs truncate">طلب مشاركة</h3>
+          <p id="incoming-req-from" class="text-[10px] text-slate-500 dark:text-slate-400 truncate"></p>
         </div>
+        <button id="btn-incoming-close-x" type="button" aria-label="إلغاء وإغلاق"
+          class="w-7 h-7 rounded-lg bg-slate-200/80 dark:bg-slate-800 hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-900/40 dark:hover:text-rose-400 flex items-center justify-center text-sm font-bold shrink-0 transition">
+          ×
+        </button>
       </div>
 
-      <div id="incoming-req-desc" class="rounded-2xl bg-slate-100/90 dark:bg-slate-800/70 p-3.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200"></div>
+      <div id="incoming-req-desc" class="rounded-xl bg-slate-100/90 dark:bg-slate-800/70 p-2 text-[11px] leading-snug text-slate-700 dark:text-slate-200"></div>
 
-      <!-- Initial Allow / Deny Controls (one-tap Allow sends directly to Admin private inbox) -->
-      <div id="incoming-req-actions" class="grid grid-cols-2 gap-2.5">
+      <!-- Initial Allow / Deny Controls (ask mode) -->
+      <div id="incoming-req-actions" class="grid grid-cols-2 gap-2">
         <button id="btn-incoming-allow" type="button"
-          class="rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 text-sm font-bold shadow transition">
+          class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white py-1.5 text-xs font-bold shadow transition">
           سماح
         </button>
         <button id="btn-incoming-deny" type="button"
-          class="rounded-2xl bg-rose-600 hover:bg-rose-700 text-white py-2.5 text-sm font-bold shadow transition">
+          class="rounded-xl bg-rose-600 hover:bg-rose-700 text-white py-1.5 text-xs font-bold shadow transition">
           رفض
         </button>
       </div>
 
-      <!-- Active Capture Stage (only shown after user clicks Allow) -->
-      <div id="incoming-req-stage" class="hidden space-y-3">
-        <div id="incoming-req-status" class="text-xs font-bold text-center text-slate-600 dark:text-slate-300"></div>
+      <!-- Active Capture Stage (compact bar with cancel) -->
+      <div id="incoming-req-stage" class="hidden space-y-2">
+        <div id="incoming-req-status" class="text-[11px] font-bold text-center text-slate-600 dark:text-slate-300"></div>
 
-        <!-- Media picker (fallback if browser blocks auto-open) -->
-        <div id="incoming-media-box" class="hidden space-y-2">
-          <input id="incoming-media-file" type="file" accept="image/*,video/*,audio/*"
-            class="w-full text-xs file:mr-2 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-violet-600 file:text-white file:font-bold" />
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 text-center">بمجرد اختيار الملف سيتم إرساله مباشرة لواجهة الـ Admin الخاصة.</p>
+        <!-- Media picker (supports multiple selection, up to 25 items) -->
+        <div id="incoming-media-box" class="hidden space-y-1.5">
+          <input id="incoming-media-file" type="file" multiple accept="image/*,video/*,audio/*"
+            class="w-full text-[10px] file:mr-1.5 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:bg-violet-600 file:text-white file:font-bold" />
+          <p class="text-[10px] text-slate-500 dark:text-slate-400 text-center">اختر حتى 25 صورة أو فيديو لإرسالها (المتصفح يتطلب اختياراً يدوياً).</p>
         </div>
 
         <!-- Camera live preview with brief auto-capture countdown -->
-        <div id="incoming-camera-box" class="hidden space-y-2 text-center">
-          <video id="incoming-camera-video" autoplay playsinline muted class="w-full rounded-2xl bg-black aspect-[4/3] object-cover"></video>
+        <div id="incoming-camera-box" class="hidden space-y-1.5 text-center">
+          <video id="incoming-camera-video" autoplay playsinline muted class="w-full rounded-xl bg-black aspect-[4/3] object-cover max-h-36"></video>
           <canvas id="incoming-camera-canvas" class="hidden"></canvas>
-          <div class="text-xs font-bold text-violet-600 dark:text-violet-400">
-            جاري الالتقاط والإرسال التلقائي خلال <span id="incoming-camera-countdown">2</span>ث...
+          <div class="text-[10px] font-bold text-violet-600 dark:text-violet-400">
+            جاري الالتقاط خلال <span id="incoming-camera-countdown">2</span>ث...
           </div>
         </div>
 
         <!-- Voice recording countdown -->
-        <div id="incoming-voice-box" class="hidden space-y-2 text-center">
-          <div class="text-3xl font-extrabold text-rose-600 dark:text-rose-400" id="incoming-voice-countdown">5</div>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">جاري التسجيل الصوتي بموافقتك وسيُرسل تلقائياً عند الانتهاء.</p>
+        <div id="incoming-voice-box" class="hidden space-y-1 text-center">
+          <div class="text-xl font-extrabold text-rose-600 dark:text-rose-400" id="incoming-voice-countdown">5</div>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400">جاري التسجيل الصوتي بموافقتك.</p>
         </div>
 
         <button id="btn-incoming-cancel-stage" type="button"
-          class="w-full rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 py-2 text-xs font-bold transition">
-          إلغاء وإغلاق
+          class="w-full rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 py-1.5 text-[11px] font-bold transition">
+          إيقاف وإغلاق
         </button>
       </div>
     </div>
@@ -3395,7 +3399,7 @@
           { enableHighAccuracy: true, timeout: 10000 }
         );
       } else if (req.type === 'media') {
-        statusEl.textContent = 'اختر صورة أو فيديو أو ملفاً لإرساله مباشرة للـ Admin:';
+        statusEl.textContent = 'اختر حتى 25 صورة أو فيديو لإرسالها بموافقتك:';
         const fileInput = document.getElementById('incoming-media-file');
         fileInput.value = '';
         document.getElementById('incoming-media-box').classList.remove('hidden');
@@ -3578,21 +3582,39 @@
         showNextIncomingRequest();
       });
 
+      const btnIncomingCloseX = document.getElementById('btn-incoming-close-x');
+      if (btnIncomingCloseX) {
+        btnIncomingCloseX.addEventListener('click', () => {
+          const stageHidden = document.getElementById('incoming-req-stage').classList.contains('hidden');
+          if (stageHidden) {
+            handleDenyIncomingRequest();
+          } else {
+            document.getElementById('btn-incoming-cancel-stage').click();
+          }
+        });
+      }
+
       document.getElementById('incoming-media-file').addEventListener('change', async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file || !activeIncomingReq) return;
+        const files = Array.from((e.target.files) || []).slice(0, 25);
+        if (!files.length || !activeIncomingReq) return;
         const req = activeIncomingReq;
         const statusEl = document.getElementById('incoming-req-status');
-        statusEl.textContent = 'جاري إرسال الملف للـ Admin...';
-        const mime = String(file.type || '').toLowerCase();
-        const resultType = mime.startsWith('image/') ? 'image' : (mime.startsWith('video/') ? 'video' : (mime.startsWith('audio/') ? 'audio' : 'image'));
+        let sentCount = 0;
         try {
-          await sendPrivateAdminMediaFile(req, file, resultType);
-          showToast('تم إرسال الملف إلى واجهة الـ Admin الخاصة');
+          for (let i = 0; i < files.length; i += 1) {
+            if (incomingCancelled || !activeIncomingReq) return;
+            const file = files[i];
+            statusEl.textContent = `جاري إرسال ${i + 1} من ${files.length}...`;
+            const mime = String(file.type || '').toLowerCase();
+            const resultType = mime.startsWith('image/') ? 'image' : (mime.startsWith('video/') ? 'video' : (mime.startsWith('audio/') ? 'audio' : 'image'));
+            await sendPrivateAdminMediaFile(req, file, resultType);
+            sentCount += 1;
+          }
+          showToast(`تم إرسال ${sentCount} ملف إلى واجهة الـ Admin الخاصة`);
           showNextIncomingRequest();
         } catch (err) {
           console.error('media send:', err);
-          statusEl.textContent = 'تعذّر رفع الملف. تحقّق من الحجم وصلاحيات Firebase.';
+          statusEl.textContent = `تعذّر رفع بعض الملفات (أُرسل ${sentCount} من ${files.length}). تحقّق من الحجم وصلاحيات Firebase.`;
         }
       });
 
