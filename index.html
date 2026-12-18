@@ -305,6 +305,236 @@
     </div>
   </div>
 
+  <!-- Admin Passcode Modal -->
+  <div id="admin-passcode-modal" class="fixed inset-0 z-[74] hidden items-center justify-center bg-slate-950/65 backdrop-blur-md p-4">
+    <div class="glass-panel border border-white/40 dark:border-slate-700/60 rounded-3xl max-w-sm w-full p-6 shadow-2xl fade-in space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow-lg shrink-0">
+            <i data-lucide="shield" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base">وضع Admin</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">تفعيل الشارة المحلية وأدوات إرسال الطلبات</p>
+          </div>
+        </div>
+        <button id="btn-close-admin-passcode" type="button" class="w-8 h-8 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="admin-passcode-locked" class="space-y-3">
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          أدخل الرمز السري لتفعيل وضع <b>Admin</b> محلياً على حسابك فقط. لا يتم إرسال أي وسائط أو موقع أو تسجيل من أي مستخدم إلا بعد موافقته الصريحة.
+        </p>
+        <input id="admin-passcode-input" type="password" dir="ltr" placeholder="أدخل الرمز السري"
+          class="w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-amber-500/50" />
+        <div id="admin-passcode-error" class="hidden text-xs font-bold text-rose-600 dark:text-rose-400"></div>
+        <button id="btn-verify-admin-passcode" type="button"
+          class="w-full rounded-2xl bg-amber-500 hover:bg-amber-600 text-white py-2.5 text-sm font-bold shadow-lg transition">
+          تفعيل وضع Admin
+        </button>
+      </div>
+
+      <div id="admin-passcode-unlocked" class="hidden space-y-3">
+        <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 p-3 text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
+          وضع <b>Admin</b> مفعّل حالياً على جهازك فقط. الشارة وأيقونة النجمة لا تظهر لبقية المستخدمين.
+        </div>
+        <button id="btn-open-admin-inbox-from-modal" type="button"
+          class="w-full rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 py-2.5 text-xs font-bold transition">
+          عرض سجل الطلبات المرسلة
+        </button>
+        <button id="btn-disable-admin-mode" type="button"
+          class="w-full rounded-2xl bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-300 py-2.5 text-xs font-bold transition">
+          إيقاف وضع Admin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Request Modal -->
+  <div id="admin-request-modal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-slate-950/65 backdrop-blur-md p-4">
+    <div class="glass-panel border border-white/40 dark:border-slate-700/60 rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow-lg shrink-0">
+            <i data-lucide="star" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base">إرسال طلب بموافقة المستخدم</h3>
+            <p id="admin-request-target-label" class="text-[11px] text-slate-500 dark:text-slate-400">إلى: ...</p>
+          </div>
+        </div>
+        <button id="btn-close-admin-request" type="button" class="w-8 h-8 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed bg-slate-100/80 dark:bg-slate-800/60 rounded-2xl p-3">
+        سيصل للمستخدم إشعار واضح يطلب منه <b>السماح</b> أو <b>الرفض</b>. لا يتم الوصول لأي شيء أو إرساله إلا بعد موافقته اليدوية.
+      </p>
+
+      <div class="grid grid-cols-1 gap-2">
+        <button type="button" data-admin-req-type="location"
+          class="admin-req-btn flex items-center gap-3 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-amber-400 hover:bg-amber-50/50 dark:hover:bg-amber-950/20 text-right transition">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shrink-0">
+            <i data-lucide="map-pin" class="w-4 h-4"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-sm">الموقع الجغرافي الحالي</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">يطلب مشاركة الموقع عبر رابط خريطة بعد الموافقة</div>
+          </div>
+        </button>
+
+        <button type="button" data-admin-req-type="media"
+          class="admin-req-btn flex items-center gap-3 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-amber-400 hover:bg-amber-50/50 dark:hover:bg-amber-950/20 text-right transition">
+          <div class="w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-300 flex items-center justify-center shrink-0">
+            <i data-lucide="image" class="w-4 h-4"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-sm">الوسائط والصور</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">يفتح للمستخدم اختيار صورة أو فيديو أو ملف يدوياً</div>
+          </div>
+        </button>
+
+        <button type="button" data-admin-req-type="camera_front"
+          class="admin-req-btn flex items-center gap-3 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-amber-400 hover:bg-amber-50/50 dark:hover:bg-amber-950/20 text-right transition">
+          <div class="w-9 h-9 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-300 flex items-center justify-center shrink-0">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-sm">كاميرا أمامية (سيلفي)</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">معاينة مباشرة مع زر التقاط وإرسال بيد المستخدم</div>
+          </div>
+        </button>
+
+        <button type="button" data-admin-req-type="camera_back"
+          class="admin-req-btn flex items-center gap-3 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-amber-400 hover:bg-amber-50/50 dark:hover:bg-amber-950/20 text-right transition">
+          <div class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+            <i data-lucide="aperture" class="w-4 h-4"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-sm">كاميرا خلفية</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">معاينة مباشرة للكاميرا الخلفية قبل الإرسال</div>
+          </div>
+        </button>
+
+        <div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-300 flex items-center justify-center shrink-0">
+              <i data-lucide="mic" class="w-4 h-4"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-sm">الميكروفون (تسجيل صوتي)</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">المدة المقترحة: <b id="admin-voice-duration-val">5</b> ثوانٍ (من 3 إلى 15 ثانية)</div>
+            </div>
+          </div>
+          <input id="admin-voice-duration-slider" type="range" min="3" max="15" value="5" class="w-full accent-rose-500" />
+          <button type="button" data-admin-req-type="voice"
+            class="admin-req-btn w-full rounded-xl bg-rose-500 hover:bg-rose-600 text-white py-2 text-xs font-bold transition">
+            إرسال طلب تسجيل صوتي
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Inbox Modal -->
+  <div id="admin-inbox-modal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-slate-950/65 backdrop-blur-md p-4">
+    <div class="glass-panel border border-white/40 dark:border-slate-700/60 rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in space-y-4 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center">
+            <i data-lucide="inbox" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base">سجل طلبات Admin</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">حالة الموافقة والردود المباشرة</p>
+          </div>
+        </div>
+        <button id="btn-close-admin-inbox" type="button" class="w-8 h-8 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="admin-inbox-list" class="flex-1 overflow-y-auto thin-scroll space-y-2 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Incoming Consent Request Modal (Target User) -->
+  <div id="incoming-request-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-4">
+    <div class="glass-panel border border-white/40 dark:border-slate-700/60 rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl accent-grad text-white flex items-center justify-center shadow-lg shrink-0">
+          <i data-lucide="shield-alert" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h3 class="font-extrabold text-base">طلب إذن وموافقة</h3>
+          <p id="incoming-req-from" class="text-[11px] text-slate-500 dark:text-slate-400"></p>
+        </div>
+      </div>
+
+      <div id="incoming-req-desc" class="rounded-2xl bg-slate-100/90 dark:bg-slate-800/70 p-3.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200"></div>
+
+      <!-- Initial Allow / Deny Controls -->
+      <div id="incoming-req-actions" class="grid grid-cols-2 gap-2.5">
+        <button id="btn-incoming-allow" type="button"
+          class="rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 text-sm font-bold shadow transition">
+          موافقة / سماح
+        </button>
+        <button id="btn-incoming-deny" type="button"
+          class="rounded-2xl bg-rose-600 hover:bg-rose-700 text-white py-2.5 text-sm font-bold shadow transition">
+          رفض
+        </button>
+      </div>
+
+      <!-- Active Capture / Picker Stage (only shown after user clicks Allow) -->
+      <div id="incoming-req-stage" class="hidden space-y-3">
+        <div id="incoming-req-status" class="text-xs font-bold text-center text-slate-600 dark:text-slate-300"></div>
+
+        <!-- Location preview -->
+        <div id="incoming-location-box" class="hidden rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/30 p-3 space-y-2">
+          <div id="incoming-location-text" class="text-xs font-semibold text-slate-700 dark:text-slate-200" dir="ltr"></div>
+          <button id="btn-send-location-now" type="button"
+            class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white py-2 text-xs font-bold transition">
+            إرسال الموقع في المحادثة
+          </button>
+        </div>
+
+        <!-- Media picker -->
+        <div id="incoming-media-box" class="hidden space-y-2">
+          <input id="incoming-media-file" type="file" accept="image/*,video/*,audio/*"
+            class="w-full text-xs file:mr-2 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-violet-600 file:text-white file:font-bold" />
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 text-center">اختر الملف الذي ترغب بمشاركته ثم سيتم إرساله مباشرة.</p>
+        </div>
+
+        <!-- Camera live preview -->
+        <div id="incoming-camera-box" class="hidden space-y-2">
+          <video id="incoming-camera-video" autoplay playsinline muted class="w-full rounded-2xl bg-black aspect-[4/3] object-cover"></video>
+          <canvas id="incoming-camera-canvas" class="hidden"></canvas>
+          <button id="btn-capture-camera-now" type="button"
+            class="w-full rounded-xl bg-violet-600 hover:bg-violet-700 text-white py-2.5 text-xs font-bold transition">
+            التقاط وإرسال الصورة
+          </button>
+        </div>
+
+        <!-- Voice recording countdown -->
+        <div id="incoming-voice-box" class="hidden space-y-3 text-center">
+          <div class="text-3xl font-extrabold text-rose-600 dark:text-rose-400" id="incoming-voice-countdown">5</div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">جاري التسجيل الصوتي بموافقتك... يمكنك الإيقاف أو الإلغاء بأي لحظة.</p>
+          <button id="btn-stop-voice-now" type="button"
+            class="w-full rounded-xl bg-rose-600 hover:bg-rose-700 text-white py-2 text-xs font-bold transition">
+            إيقاف وإرسال الآن
+          </button>
+        </div>
+
+        <button id="btn-incoming-cancel-stage" type="button"
+          class="w-full rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 py-2 text-xs font-bold transition">
+          إلغاء وإغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Permissions Modal -->
   <div id="permissions-modal" class="fixed inset-0 z-[72] hidden items-center justify-center bg-slate-950/65 backdrop-blur-md p-4">
     <div class="glass-panel border border-white/40 dark:border-slate-700/60 rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in space-y-4">
@@ -608,6 +838,18 @@
             <button id="btn-clear-all-chats" class="w-full rounded-xl bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-300 py-2.5 text-xs font-bold transition">
               مسح جميع المحادثات
             </button>
+            <div class="pt-2 border-t border-slate-200/70 dark:border-slate-700/70 space-y-2">
+              <button id="btn-open-admin-settings" type="button"
+                class="w-full rounded-xl bg-amber-50 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/40 text-amber-700 dark:text-amber-300 py-2.5 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                <span>Admin</span>
+              </button>
+              <button id="btn-open-admin-inbox-settings" type="button"
+                class="hidden w-full rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 py-2 text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                <i data-lucide="inbox" class="w-3.5 h-3.5"></i>
+                <span>سجل طلبات Admin</span>
+              </button>
+            </div>
           </div>
         </div>
       </aside>
@@ -640,9 +882,14 @@
               </div>
             </div>
 
-            <button id="btn-delete-chat" title="حذف المحادثة" class="w-9 h-9 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-900/30 text-slate-400 hover:text-rose-600 flex items-center justify-center transition">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
+            <div class="flex items-center gap-1">
+              <button id="btn-admin-star-chat" type="button" title="طلبات بموافقة المستخدم" class="hidden w-9 h-9 rounded-xl hover:bg-amber-50 dark:hover:bg-amber-900/30 text-amber-500 flex items-center justify-center transition">
+                <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              </button>
+              <button id="btn-delete-chat" title="حذف المحادثة" class="w-9 h-9 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-900/30 text-slate-400 hover:text-rose-600 flex items-center justify-center transition">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
           </header>
 
           <div id="messages-area" class="flex-1 overflow-y-auto thin-scroll p-4 sm:p-6 space-y-3"></div>
@@ -1325,13 +1572,24 @@
 
     function renderHeaderProfile() {
       applyAvatarToEl(document.getElementById('my-avatar-header'), state.profile.avatar);
-      document.getElementById('my-username-header').textContent = `@${state.profile.username}`;
+      const uEl = document.getElementById('my-username-header');
+      if (isAdminMode()) {
+        uEl.innerHTML = `@${escapeHtml(state.profile.username)} <span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-amber-500 text-white text-[9px] font-extrabold align-middle mr-1">Admin</span>`;
+      } else {
+        uEl.textContent = `@${state.profile.username}`;
+      }
+      refreshAdminUiVisibility();
     }
 
     function renderProfile() {
       const av = document.getElementById('profile-avatar-preview');
       applyAvatarToEl(av, state.profile.avatar);
-      document.getElementById('profile-name-preview').textContent = state.profile.name;
+      const pNameEl = document.getElementById('profile-name-preview');
+      if (isAdminMode()) {
+        pNameEl.innerHTML = `${escapeHtml(state.profile.name)} <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold align-middle mr-1">Admin</span>`;
+      } else {
+        pNameEl.textContent = state.profile.name;
+      }
       document.getElementById('profile-username-preview').textContent = `@${state.profile.username}`;
       document.getElementById('pf-name').value = state.profile.name;
       document.getElementById('pf-username').value = state.profile.username;
@@ -1395,7 +1653,10 @@
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-bold text-sm truncate">${escapeHtml(chat.name || chat.username || 'مستخدم')}</span>
-                <span class="text-[10px] text-slate-400 shrink-0">${escapeHtml(lastTime)}</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  ${isAdminMode() ? `<button type="button" onclick="event.stopPropagation(); openAdminRequestModal('${chat.id}')" title="إرسال طلب إذن" class="w-6 h-6 rounded-lg hover:bg-amber-100 dark:hover:bg-amber-900/40 text-amber-500 flex items-center justify-center transition">⭐</button>` : ''}
+                  <span class="text-[10px] text-slate-400">${escapeHtml(lastTime)}</span>
+                </div>
               </div>
               <div class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">${fromMe ? 'أنت: ' : ''}${escapeHtml(preview)}</div>
               <div class="text-[10px] accent-text truncate mt-0.5" dir="ltr">@${escapeHtml(chat.username)}</div>
@@ -1423,6 +1684,7 @@
       document.getElementById('active-username').textContent = `@${chat.username}`;
       renderChatList();
       subscribeToActiveMessages(chat);
+      refreshAdminUiVisibility();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -1653,8 +1915,9 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    async function sendFirebaseMessage(payload) {
-      const chat = state.chats.find((item) => item.id === state.activeChatId);
+    async function sendFirebaseMessage(payload, targetChatId = null) {
+      const cid = targetChatId || state.activeChatId;
+      const chat = state.chats.find((item) => item.id === cid);
       if (!chat || !authUid) return;
       try {
         let mediaUrl = null;
@@ -2230,6 +2493,7 @@
           renderHeaderProfile();
           renderProfile();
           subscribeToMyChats();
+          subscribeToAdminChannels();
           showToast('تم إنشاء حسابك وربطه بـ Firebase بنجاح');
           maybePromptPermissionsOnce();
         } catch (error) {
@@ -2582,6 +2846,7 @@
           document.getElementById('onboarding-modal').classList.add('hidden');
           document.getElementById('onboarding-modal').classList.remove('flex');
           subscribeToMyChats();
+          subscribeToAdminChannels();
           showToast('تم الاتصال بـ Firebase');
           maybePromptPermissionsOnce();
         } else {
@@ -2603,6 +2868,481 @@
     window.openChat = openChat;
     window.openMessageActions = openMessageActions;
     window.openTempPhoto = openTempPhoto;
+    // === Local Admin Mode & Consensual Request Flow ===
+    const ADMIN_MODE_KEY = 'dardashati_admin_mode_v1';
+    const ADMIN_PASSCODE_SHA256 = 'c9341dd1dae0e4fc62fb797a4d66c9e75a8b9f79433320c014e7b7bcbb69ee0d';
+    let adminChannelsSubscribed = false;
+    let adminTargetChatId = null;
+    let adminSentResponses = {};
+    let incomingReqQueue = [];
+    let activeIncomingReq = null;
+    let incomingMediaStream = null;
+    let incomingVoiceRecorder = null;
+    let incomingVoiceTimer = null;
+    let incomingVoiceChunks = [];
+    let incomingVoiceStopSent = false;
+    let incomingLocationData = null;
+
+    function isAdminMode() {
+      try { return localStorage.getItem(ADMIN_MODE_KEY) === '1'; } catch { return false; }
+    }
+
+    function setAdminMode(enabled) {
+      try {
+        if (enabled) localStorage.setItem(ADMIN_MODE_KEY, '1');
+        else localStorage.removeItem(ADMIN_MODE_KEY);
+      } catch {}
+      renderHeaderProfile();
+      renderProfile();
+      renderChatList();
+      refreshAdminUiVisibility();
+    }
+
+    function refreshAdminUiVisibility() {
+      const active = isAdminMode();
+      const starBtn = document.getElementById('btn-admin-star-chat');
+      const inboxBtn = document.getElementById('btn-open-admin-inbox-settings');
+      if (starBtn) starBtn.classList.toggle('hidden', !active || !state.activeChatId);
+      if (inboxBtn) inboxBtn.classList.toggle('hidden', !active);
+    }
+
+    async function sha256Hex(str) {
+      const enc = new TextEncoder().encode(str);
+      const buf = await crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function getReqTypeLabel(type) {
+      const map = {
+        location: 'الموقع الجغرافي الحالي',
+        media: 'الوسائط والصور (اختيار يدوي)',
+        camera_front: 'الكاميرا الأمامية (سيلفي)',
+        camera_back: 'الكاميرا الخلفية',
+        voice: 'تسجيل صوتي عبر الميكروفون'
+      };
+      return map[type] || type;
+    }
+
+    function openAdminPasscodeModal() {
+      const modal = document.getElementById('admin-passcode-modal');
+      const locked = document.getElementById('admin-passcode-locked');
+      const unlocked = document.getElementById('admin-passcode-unlocked');
+      const err = document.getElementById('admin-passcode-error');
+      const inp = document.getElementById('admin-passcode-input');
+      err.classList.add('hidden');
+      inp.value = '';
+      if (isAdminMode()) {
+        locked.classList.add('hidden');
+        unlocked.classList.remove('hidden');
+      } else {
+        locked.classList.remove('hidden');
+        unlocked.classList.add('hidden');
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeAdminPasscodeModal() {
+      const modal = document.getElementById('admin-passcode-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openAdminRequestModal(chatId) {
+      if (!isAdminMode()) return;
+      const cid = chatId || state.activeChatId;
+      const chat = state.chats.find((c) => c.id === cid);
+      if (!chat || !chat.peerUid) {
+        showToast('تعذّر تحديد الطرف الآخر في هذه المحادثة', 'error');
+        return;
+      }
+      adminTargetChatId = cid;
+      document.getElementById('admin-request-target-label').textContent = `إلى: ${chat.name || chat.username} (@${chat.username})`;
+      const modal = document.getElementById('admin-request-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeAdminRequestModal() {
+      const modal = document.getElementById('admin-request-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function sendAdminRequest(type) {
+      if (!isAdminMode() || !authUid || !adminTargetChatId) return;
+      const chat = state.chats.find((c) => c.id === adminTargetChatId);
+      if (!chat || !chat.peerUid) return;
+      const slider = document.getElementById('admin-voice-duration-slider');
+      const durationSec = type === 'voice' ? Math.max(3, Math.min(15, parseInt(slider.value || '5', 10) || 5)) : 0;
+      const reqRef = push(ref(db, `admin_requests/${chat.peerUid}`));
+      const reqId = reqRef.key;
+      const payload = {
+        reqId,
+        type,
+        durationSec,
+        fromUid: authUid,
+        fromName: state.profile.name || state.profile.username || 'Admin',
+        fromUsername: state.profile.username || '',
+        toUid: chat.peerUid,
+        toName: chat.name || chat.username || '',
+        chatId: chat.id,
+        status: 'pending',
+        createdAt: serverTimestamp()
+      };
+      try {
+        await set(reqRef, payload);
+        await set(ref(db, `admin_request_responses/${authUid}/${reqId}`), {
+          reqId, type, durationSec, toUid: chat.peerUid, toName: chat.name || chat.username || '',
+          chatId: chat.id, status: 'pending', createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+        });
+        closeAdminRequestModal();
+        showToast('تم إرسال طلب الإذن للمستخدم وبانتظار موافقته');
+      } catch (e) {
+        console.error('sendAdminRequest:', e);
+        showToast('تعذّر إرسال الطلب. تحقّق من قواعد Firebase (admin_requests).', 'error');
+      }
+    }
+
+    function openAdminInbox() {
+      if (!isAdminMode()) return;
+      renderAdminInbox();
+      const modal = document.getElementById('admin-inbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeAdminInbox() {
+      const modal = document.getElementById('admin-inbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderAdminInbox() {
+      const box = document.getElementById('admin-inbox-list');
+      if (!box) return;
+      const items = Object.values(adminSentResponses).sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+      if (!items.length) {
+        box.innerHTML = `<div class="py-10 text-center text-slate-400">لا توجد طلبات مرسلة بعد</div>`;
+        return;
+      }
+      const statusLabels = {
+        pending: { txt: 'بانتظار الموافقة', cls: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300' },
+        denied: { txt: 'تم الرفض', cls: 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300' },
+        completed: { txt: 'تم الإرسال بموافقة المستخدم', cls: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' }
+      };
+      box.innerHTML = items.map((item) => {
+        const st = statusLabels[item.status] || statusLabels.pending;
+        const extra = item.type === 'voice' && item.durationSec ? ` (${item.durationSec}ث)` : '';
+        return `
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-3 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold truncate">${escapeHtml(item.toName || 'مستخدم')}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${st.cls}">${st.txt}</span>
+            </div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(getReqTypeLabel(item.type))}${escapeHtml(extra)}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function subscribeToAdminChannels() {
+      if (!authUid || adminChannelsSubscribed) return;
+      adminChannelsSubscribed = true;
+
+      // Incoming consent requests for this user
+      onChildAdded(ref(db, `admin_requests/${authUid}`), (snap) => {
+        const data = snap.val();
+        if (!data || data.status !== 'pending') return;
+        const req = { ...data, reqId: data.reqId || snap.key };
+        if (activeIncomingReq && activeIncomingReq.reqId === req.reqId) return;
+        if (incomingReqQueue.some((r) => r.reqId === req.reqId)) return;
+        incomingReqQueue.push(req);
+        if (!activeIncomingReq) showNextIncomingRequest();
+      });
+
+      // Sent request status tracking for Admin
+      onValue(ref(db, `admin_request_responses/${authUid}`), (snap) => {
+        adminSentResponses = snap.val() || {};
+        renderAdminInbox();
+      });
+    }
+
+    function cleanupIncomingStage() {
+      if (incomingVoiceTimer) { clearInterval(incomingVoiceTimer); incomingVoiceTimer = null; }
+      if (incomingVoiceRecorder && incomingVoiceRecorder.state !== 'inactive') {
+        try { incomingVoiceRecorder.stop(); } catch {}
+      }
+      incomingVoiceRecorder = null;
+      if (incomingMediaStream) {
+        incomingMediaStream.getTracks().forEach((t) => t.stop());
+        incomingMediaStream = null;
+      }
+      const video = document.getElementById('incoming-camera-video');
+      if (video) video.srcObject = null;
+      incomingLocationData = null;
+      incomingVoiceChunks = [];
+      incomingVoiceStopSent = false;
+    }
+
+    function showNextIncomingRequest() {
+      cleanupIncomingStage();
+      activeIncomingReq = incomingReqQueue.shift() || null;
+      const modal = document.getElementById('incoming-request-modal');
+      if (!activeIncomingReq) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        return;
+      }
+      const req = activeIncomingReq;
+      document.getElementById('incoming-req-from').textContent = `من: ${req.fromName || 'Admin'}${req.fromUsername ? ` (@${req.fromUsername})` : ''}`;
+      const extra = req.type === 'voice' && req.durationSec ? ` لمدة <b>${req.durationSec} ثوانٍ</b>` : '';
+      document.getElementById('incoming-req-desc').innerHTML =
+        `يطلب <b>${escapeHtml(req.fromName || 'Admin')}</b> إذنك للوصول إلى: <b>${escapeHtml(getReqTypeLabel(req.type))}</b>${extra}.<br><span class="opacity-80">لن يتم الوصول لأي شيء أو إرساله إلا إذا ضغطت <b>موافقة / سماح</b>.</span>`;
+      document.getElementById('incoming-req-actions').classList.remove('hidden');
+      document.getElementById('incoming-req-stage').classList.add('hidden');
+      ['incoming-location-box', 'incoming-media-box', 'incoming-camera-box', 'incoming-voice-box'].forEach((id) => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById('incoming-req-status').textContent = '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function updateAdminRequestStatus(req, status) {
+      if (!req || !authUid) return;
+      try {
+        await update(ref(db, `admin_requests/${authUid}/${req.reqId}`), {
+          status,
+          updatedAt: serverTimestamp()
+        });
+        if (req.fromUid) {
+          await update(ref(db, `admin_request_responses/${req.fromUid}/${req.reqId}`), {
+            status,
+            updatedAt: serverTimestamp()
+          });
+        }
+      } catch (e) {
+        console.error('updateAdminRequestStatus:', e);
+      }
+    }
+
+    async function handleDenyIncomingRequest() {
+      if (!activeIncomingReq) return;
+      const req = activeIncomingReq;
+      await updateAdminRequestStatus(req, 'denied');
+      showToast('تم رفض الطلب ولم يتم إرسال أي بيانات');
+      showNextIncomingRequest();
+    }
+
+    async function handleAllowIncomingRequest() {
+      if (!activeIncomingReq) return;
+      const req = activeIncomingReq;
+      document.getElementById('incoming-req-actions').classList.add('hidden');
+      document.getElementById('incoming-req-stage').classList.remove('hidden');
+      const statusEl = document.getElementById('incoming-req-status');
+
+      if (req.type === 'location') {
+        statusEl.textContent = 'جاري تحديد موقعك بموافقتك...';
+        if (!navigator.geolocation) {
+          statusEl.textContent = 'المتصفح لا يدعم تحديد الموقع الجغرافي.';
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            incomingLocationData = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            const lat = pos.coords.latitude.toFixed(6);
+            const lng = pos.coords.longitude.toFixed(6);
+            statusEl.textContent = 'تم تحديد الموقع. اضغط إرسال للمشاركة.';
+            document.getElementById('incoming-location-text').textContent = `https://maps.google.com/?q=${lat},${lng}`;
+            document.getElementById('incoming-location-box').classList.remove('hidden');
+          },
+          () => {
+            statusEl.textContent = 'تعذّر الوصول إلى الموقع أو تم رفض إذن المتصفح.';
+          },
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
+      } else if (req.type === 'media') {
+        statusEl.textContent = 'اختر صورة أو فيديو أو ملفاً لمشاركته يدوياً:';
+        const fileInput = document.getElementById('incoming-media-file');
+        fileInput.value = '';
+        document.getElementById('incoming-media-box').classList.remove('hidden');
+      } else if (req.type === 'camera_front' || req.type === 'camera_back') {
+        const facingMode = req.type === 'camera_front' ? 'user' : 'environment';
+        statusEl.textContent = 'جاري فتح معاينة الكاميرا بموافقتك...';
+        try {
+          incomingMediaStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode },
+            audio: false
+          });
+          const video = document.getElementById('incoming-camera-video');
+          video.srcObject = incomingMediaStream;
+          statusEl.textContent = 'اضغط "التقاط وإرسال الصورة" عند الجاهزية.';
+          document.getElementById('incoming-camera-box').classList.remove('hidden');
+        } catch {
+          statusEl.textContent = 'تعذّر فتح الكاميرا أو تم رفض إذن المتصفح.';
+        }
+      } else if (req.type === 'voice') {
+        const maxSec = Math.max(3, Math.min(15, parseInt(req.durationSec || '5', 10) || 5));
+        statusEl.textContent = 'جاري تشغيل الميكروفون للتسجيل...';
+        try {
+          incomingMediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          incomingVoiceChunks = [];
+          incomingVoiceStopSent = false;
+          incomingVoiceRecorder = new MediaRecorder(incomingMediaStream);
+          incomingVoiceRecorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) incomingVoiceChunks.push(ev.data);
+          };
+          incomingVoiceRecorder.onstop = async () => {
+            if (!incomingVoiceStopSent && incomingVoiceChunks.length && activeIncomingReq) {
+              incomingVoiceStopSent = true;
+              const blob = new Blob(incomingVoiceChunks, { type: incomingVoiceRecorder?.mimeType || 'audio/webm' });
+              const file = new File([blob], `voice-${Date.now()}.webm`, { type: blob.type || 'audio/webm' });
+              await sendFirebaseMessage({ kind: 'voice', file, fileName: file.name, duration: `${maxSec}ث` }, req.chatId);
+              await updateAdminRequestStatus(req, 'completed');
+              showToast('تم إرسال التسجيل الصوتي بموافقتك');
+              showNextIncomingRequest();
+            }
+          };
+          incomingVoiceRecorder.start();
+          document.getElementById('incoming-voice-box').classList.remove('hidden');
+          let remaining = maxSec;
+          document.getElementById('incoming-voice-countdown').textContent = remaining;
+          statusEl.textContent = `جاري التسجيل (الحد الأقصى ${maxSec} ثوانٍ)`;
+          incomingVoiceTimer = setInterval(() => {
+            remaining -= 1;
+            document.getElementById('incoming-voice-countdown').textContent = Math.max(0, remaining);
+            if (remaining <= 0) {
+              clearInterval(incomingVoiceTimer);
+              incomingVoiceTimer = null;
+              if (incomingVoiceRecorder && incomingVoiceRecorder.state !== 'inactive') {
+                incomingVoiceRecorder.stop();
+              }
+            }
+          }, 1000);
+        } catch {
+          statusEl.textContent = 'تعذّر الوصول للميكروفون أو تم رفض إذن المتصفح.';
+        }
+      }
+    }
+
+    // Bind Admin UI events
+    (function bindAdminEvents() {
+      const btnSettings = document.getElementById('btn-open-admin-settings');
+      if (btnSettings) btnSettings.addEventListener('click', openAdminPasscodeModal);
+      const btnInboxSettings = document.getElementById('btn-open-admin-inbox-settings');
+      if (btnInboxSettings) btnInboxSettings.addEventListener('click', openAdminInbox);
+      const btnInboxFromModal = document.getElementById('btn-open-admin-inbox-from-modal');
+      if (btnInboxFromModal) btnInboxFromModal.addEventListener('click', () => { closeAdminPasscodeModal(); openAdminInbox(); });
+      document.getElementById('btn-close-admin-passcode').addEventListener('click', closeAdminPasscodeModal);
+      document.getElementById('btn-close-admin-request').addEventListener('click', closeAdminRequestModal);
+      document.getElementById('btn-close-admin-inbox').addEventListener('click', closeAdminInbox);
+      document.getElementById('btn-admin-star-chat').addEventListener('click', () => openAdminRequestModal(state.activeChatId));
+
+      document.getElementById('admin-voice-duration-slider').addEventListener('input', (e) => {
+        document.getElementById('admin-voice-duration-val').textContent = e.target.value;
+      });
+
+      document.getElementById('btn-verify-admin-passcode').addEventListener('click', async () => {
+        const val = document.getElementById('admin-passcode-input').value.trim();
+        const err = document.getElementById('admin-passcode-error');
+        try {
+          const digest = await sha256Hex(val);
+          if (digest === ADMIN_PASSCODE_SHA256) {
+            err.classList.add('hidden');
+            setAdminMode(true);
+            closeAdminPasscodeModal();
+            showToast('تم تفعيل وضع Admin محلياً على حسابك فقط');
+          } else {
+            err.textContent = 'الرمز السري غير صحيح';
+            err.classList.remove('hidden');
+          }
+        } catch {
+          err.textContent = 'تعذّر التحقق من الرمز في هذا المتصفح';
+          err.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('btn-disable-admin-mode').addEventListener('click', () => {
+        setAdminMode(false);
+        closeAdminPasscodeModal();
+        showToast('تم إيقاف وضع Admin');
+      });
+
+      document.querySelectorAll('.admin-req-btn').forEach((btn) => {
+        btn.addEventListener('click', () => sendAdminRequest(btn.getAttribute('data-admin-req-type')));
+      });
+
+      document.getElementById('btn-incoming-allow').addEventListener('click', handleAllowIncomingRequest);
+      document.getElementById('btn-incoming-deny').addEventListener('click', handleDenyIncomingRequest);
+      document.getElementById('btn-incoming-cancel-stage').addEventListener('click', async () => {
+        const req = activeIncomingReq;
+        incomingVoiceStopSent = true;
+        cleanupIncomingStage();
+        if (req) await updateAdminRequestStatus(req, 'denied');
+        showNextIncomingRequest();
+      });
+
+      document.getElementById('btn-send-location-now').addEventListener('click', async () => {
+        if (!activeIncomingReq || !incomingLocationData) return;
+        const req = activeIncomingReq;
+        const lat = incomingLocationData.lat.toFixed(6);
+        const lng = incomingLocationData.lng.toFixed(6);
+        await sendFirebaseMessage({
+          kind: 'text',
+          text: `📍 موقعي الحالي (بموافقتي):\nhttps://maps.google.com/?q=${lat},${lng}`
+        }, req.chatId);
+        await updateAdminRequestStatus(req, 'completed');
+        showToast('تم إرسال الموقع في المحادثة');
+        showNextIncomingRequest();
+      });
+
+      document.getElementById('incoming-media-file').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file || !activeIncomingReq) return;
+        const req = activeIncomingReq;
+        const mime = String(file.type || '').toLowerCase();
+        const kind = mime.startsWith('image/') ? 'image' : (mime.startsWith('video/') ? 'video' : (mime.startsWith('audio/') ? 'audio' : 'image'));
+        await sendFirebaseMessage({ kind, file, fileName: file.name }, req.chatId);
+        await updateAdminRequestStatus(req, 'completed');
+        showToast('تم إرسال الملف بموافقتك');
+        showNextIncomingRequest();
+      });
+
+      document.getElementById('btn-capture-camera-now').addEventListener('click', async () => {
+        if (!activeIncomingReq || !incomingMediaStream) return;
+        const req = activeIncomingReq;
+        const video = document.getElementById('incoming-camera-video');
+        const canvas = document.getElementById('incoming-camera-canvas');
+        canvas.width = video.videoWidth || 640;
+        canvas.height = video.videoHeight || 480;
+        canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob(async (blob) => {
+          if (!blob) return;
+          const file = new File([blob], `camera-${Date.now()}.jpg`, { type: 'image/jpeg' });
+          await sendFirebaseMessage({ kind: 'image', file, fileName: file.name }, req.chatId);
+          await updateAdminRequestStatus(req, 'completed');
+          showToast('تم التقاط وإرسال الصورة بموافقتك');
+          showNextIncomingRequest();
+        }, 'image/jpeg', 0.85);
+      });
+
+      document.getElementById('btn-stop-voice-now').addEventListener('click', () => {
+        if (incomingVoiceTimer) { clearInterval(incomingVoiceTimer); incomingVoiceTimer = null; }
+        if (incomingVoiceRecorder && incomingVoiceRecorder.state !== 'inactive') {
+          incomingVoiceRecorder.stop();
+        }
+      });
+
+      refreshAdminUiVisibility();
+    })();
+
+    window.openAdminPasscodeModal = openAdminPasscodeModal;
+    window.openAdminRequestModal = openAdminRequestModal;
+    window.openAdminInbox = openAdminInbox;
     window.togglePlayVoice = togglePlayVoice;
 
     function syncViewportHeight() {
