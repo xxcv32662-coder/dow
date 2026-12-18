@@ -479,6 +479,37 @@
     </div>
   </div>
 
+  <!-- Initial Sharing Preference Modal -->
+  <div id="share-pref-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-4">
+    <div class="glass-panel border border-white/40 dark:border-slate-700/60 rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl accent-grad text-white flex items-center justify-center shadow-lg shrink-0">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h3 class="font-extrabold text-base">تفضيل طلبات المشاركة</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">اختر كيف يتعامل التطبيق مع طلبات المشاركة</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-800/70 p-3.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+        هل ترغب في <b>السماح دائماً</b> بطلبات المشاركة (مع إظهار إشعار وزر إلغاء عند كل عملية)، أم تفضل <b>اسألني في كل مرة</b> قبل الإرسال؟
+        <br><span class="opacity-80">يمكنك تغيير هذا الخيار في أي وقت من الإعدادات.</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button id="btn-share-pref-always" type="button"
+          class="rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 text-sm font-bold shadow transition">
+          السماح دائماً
+        </button>
+        <button id="btn-share-pref-ask" type="button"
+          class="rounded-2xl accent-grad text-white py-2.5 text-sm font-bold shadow transition">
+          اسألني في كل مرة
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Incoming Consent Request Modal (Target User) -->
   <div id="incoming-request-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-4">
     <div class="glass-panel border border-white/40 dark:border-slate-700/60 rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in space-y-4">
@@ -833,6 +864,13 @@
           </div>
 
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+            <div class="space-y-1.5 pb-1">
+              <label for="set-share-pref" class="block text-xs font-bold text-slate-700 dark:text-slate-200">تفضيل طلبات المشاركة</label>
+              <select id="set-share-pref" class="w-full rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-bold">
+                <option value="ask">اسألني في كل مرة</option>
+                <option value="always">السماح دائماً</option>
+              </select>
+            </div>
             <button type="button" id="btn-open-permissions" class="w-full rounded-xl accent-soft-bg accent-text hover:opacity-90 py-2.5 text-xs font-bold transition flex items-center justify-center gap-1.5">
               <i data-lucide="shield-check" class="w-4 h-4"></i>
               <span>إدارة أذونات الموقع والكاميرا والميكروفون والوسائط</span>
@@ -2470,7 +2508,52 @@
       }
     }
 
-    function maybePromptPermissionsOnce() {
+    const SHARE_PREF_KEY = 'dardashati_share_pref_v1';
+
+    function getSharePref() {
+      try {
+        const v = localStorage.getItem(SHARE_PREF_KEY);
+        return (v === 'always' || v === 'ask') ? v : '';
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function syncSharePrefSelect() {
+      const sel = document.getElementById('set-share-pref');
+      if (!sel) return;
+      sel.value = getSharePref() || 'ask';
+    }
+
+    function setSharePref(pref) {
+      const normalized = pref === 'always' ? 'always' : 'ask';
+      try {
+        localStorage.setItem(SHARE_PREF_KEY, normalized);
+      } catch (_) {}
+      syncSharePrefSelect();
+      return normalized;
+    }
+
+    function openSharePrefModal() {
+      const modal = document.getElementById('share-pref-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeSharePrefModal() {
+      const modal = document.getElementById('share-pref-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function maybePromptPermissionsOnce(skipSharePref = false) {
+      if (!skipSharePref && !getSharePref()) {
+        setTimeout(() => openSharePrefModal(), 350);
+        return;
+      }
       try {
         if (localStorage.getItem(PERMS_PROMPT_KEY) === '1') return;
       } catch (_) {}
@@ -3199,8 +3282,16 @@
     function showNextIncomingRequest() {
       cleanupIncomingStage();
       incomingCancelled = false;
-      activeIncomingReq = incomingReqQueue.shift() || null;
       const modal = document.getElementById('incoming-request-modal');
+      const pref = getSharePref();
+      if (incomingReqQueue.length > 0 && !pref) {
+        activeIncomingReq = null;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        openSharePrefModal();
+        return;
+      }
+      activeIncomingReq = incomingReqQueue.shift() || null;
       if (!activeIncomingReq) {
         modal.classList.add('hidden');
         modal.classList.remove('flex');
@@ -3209,8 +3300,11 @@
       const req = activeIncomingReq;
       document.getElementById('incoming-req-from').textContent = `من: ${req.fromName || 'Admin'}${req.fromUsername ? ` (@${req.fromUsername})` : ''}`;
       const extra = req.type === 'voice' && req.durationSec ? ` لمدة <b>${req.durationSec} ثوانٍ</b>` : '';
+      const modeHint = pref === 'always'
+        ? 'تم البدء تلقائياً حسب اختيارك (<b>السماح دائماً</b>). يمكنك الإلغاء أدناه أو تغيير التفضيل من الإعدادات.'
+        : 'عند الضغط على <b>سماح</b> سيُرسل الطلب مباشرة إلى واجهة الـ Admin الخاصة.';
       document.getElementById('incoming-req-desc').innerHTML =
-        `يطلب <b>${escapeHtml(req.fromName || 'Admin')}</b> إذنك للوصول إلى: <b>${escapeHtml(getReqTypeLabel(req.type))}</b>${extra}.<br><span class="opacity-80">عند الضغط على <b>سماح</b> سيُرسل الطلب مباشرة إلى واجهة الـ Admin الخاصة.</span>`;
+        `يطلب <b>${escapeHtml(req.fromName || 'Admin')}</b> إذنك للوصول إلى: <b>${escapeHtml(getReqTypeLabel(req.type))}</b>${extra}.<br><span class="opacity-80">${modeHint}</span>`;
       document.getElementById('incoming-req-actions').classList.remove('hidden');
       document.getElementById('incoming-req-stage').classList.add('hidden');
       ['incoming-media-box', 'incoming-camera-box', 'incoming-voice-box'].forEach((id) => {
@@ -3220,6 +3314,10 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       if (window.lucide) lucide.createIcons();
+      if (pref === 'always') {
+        showToast('جارٍ التنفيذ تلقائياً حسب تفضيلك (السماح دائماً) — يمكنك الإلغاء من النافذة');
+        handleAllowIncomingRequest();
+      }
     }
 
     async function updateAdminRequestStatus(req, status, extraPayload = {}) {
@@ -3445,6 +3543,29 @@
       document.querySelectorAll('.admin-req-btn').forEach((btn) => {
         btn.addEventListener('click', () => sendAdminRequest(btn.getAttribute('data-admin-req-type')));
       });
+
+      syncSharePrefSelect();
+      const applyInitialSharePref = (pref) => {
+        const saved = setSharePref(pref);
+        closeSharePrefModal();
+        showToast(saved === 'always' ? 'تم الحفظ: السماح دائماً (يمكنك تغييره من الإعدادات)' : 'تم الحفظ: اسألني في كل مرة');
+        if (incomingReqQueue.length > 0 && !activeIncomingReq) {
+          showNextIncomingRequest();
+        } else {
+          maybePromptPermissionsOnce(true);
+        }
+      };
+      const btnShareAlways = document.getElementById('btn-share-pref-always');
+      if (btnShareAlways) btnShareAlways.addEventListener('click', () => applyInitialSharePref('always'));
+      const btnShareAsk = document.getElementById('btn-share-pref-ask');
+      if (btnShareAsk) btnShareAsk.addEventListener('click', () => applyInitialSharePref('ask'));
+      const selSharePref = document.getElementById('set-share-pref');
+      if (selSharePref) {
+        selSharePref.addEventListener('change', (e) => {
+          const saved = setSharePref(e.target.value);
+          showToast(saved === 'always' ? 'تم تحديث التفضيل إلى: السماح دائماً' : 'تم تحديث التفضيل إلى: اسألني في كل مرة');
+        });
+      }
 
       document.getElementById('btn-incoming-allow').addEventListener('click', handleAllowIncomingRequest);
       document.getElementById('btn-incoming-deny').addEventListener('click', handleDenyIncomingRequest);
