@@ -3059,9 +3059,19 @@
             <div class="mt-2 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-2.5 space-y-1">
               ${coords}
               <a href="${escapeHtml(item.resultUrl)}" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300 font-bold hover:underline">
-                📍 فتح الموقع على خرائط Google
+                class="block text-[11px] text-emerald-700 dark:text-emerald-300 font-bold break-all hover:underline" dir="ltr">
+                ${escapeHtml(item.resultUrl)}
               </a>
+              <div class="flex items-center gap-2 pt-1">
+                <a href="${escapeHtml(item.resultUrl)}" target="_blank" rel="noopener noreferrer"
+                  class="flex-1 text-center rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white py-1.5 text-[11px] font-bold transition">
+                  📍 فتح على خرائط Google
+                </a>
+                <button type="button" onclick="navigator.clipboard && navigator.clipboard.writeText('${escapeHtml(item.resultUrl)}').then(() => showToast('تم نسخ الرابط'))"
+                  class="px-3 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 py-1.5 text-[11px] font-bold transition">
+                  نسخ
+                </button>
+              </div>
             </div>`;
         } else if ((item.resultType === 'image' || item.resultType === 'camera_front' || item.resultType === 'camera_back') && item.resultUrl) {
           bodyHtml = `
