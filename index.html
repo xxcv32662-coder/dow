@@ -506,70 +506,7 @@
     </div>
   </div>
 
-  <!-- Incoming Consent Request Compact Floating Bar (Top-Left) -->
-  <div id="incoming-request-modal" class="fixed top-3 left-3 z-[80] hidden items-start justify-start pointer-events-none">
-    <div class="pointer-events-auto glass-panel border border-white/40 dark:border-slate-700/60 rounded-2xl w-72 max-w-[calc(100vw-1.5rem)] p-3 shadow-2xl fade-in space-y-2.5">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 rounded-xl accent-grad text-white flex items-center justify-center shadow shrink-0">
-          <i data-lucide="shield-alert" class="w-4 h-4"></i>
-        </div>
-        <div class="min-w-0 flex-1">
-          <h3 class="font-extrabold text-xs truncate">طلب مشاركة</h3>
-          <p id="incoming-req-from" class="text-[10px] text-slate-500 dark:text-slate-400 truncate"></p>
-        </div>
-        <button id="btn-incoming-close-x" type="button" aria-label="إلغاء وإغلاق"
-          class="w-7 h-7 rounded-lg bg-slate-200/80 dark:bg-slate-800 hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-900/40 dark:hover:text-rose-400 flex items-center justify-center text-sm font-bold shrink-0 transition">
-          ×
-        </button>
-      </div>
 
-      <div id="incoming-req-desc" class="rounded-xl bg-slate-100/90 dark:bg-slate-800/70 p-2 text-[11px] leading-snug text-slate-700 dark:text-slate-200"></div>
-
-      <!-- Initial Allow / Deny Controls (ask mode) -->
-      <div id="incoming-req-actions" class="grid grid-cols-2 gap-2">
-        <button id="btn-incoming-allow" type="button"
-          class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white py-1.5 text-xs font-bold shadow transition">
-          سماح
-        </button>
-        <button id="btn-incoming-deny" type="button"
-          class="rounded-xl bg-rose-600 hover:bg-rose-700 text-white py-1.5 text-xs font-bold shadow transition">
-          رفض
-        </button>
-      </div>
-
-      <!-- Active Capture Stage (compact bar with cancel) -->
-      <div id="incoming-req-stage" class="hidden space-y-2">
-        <div id="incoming-req-status" class="text-[11px] font-bold text-center text-slate-600 dark:text-slate-300"></div>
-
-        <!-- Media picker (supports multiple selection, up to 25 items) -->
-        <div id="incoming-media-box" class="hidden space-y-1.5">
-          <input id="incoming-media-file" type="file" multiple accept="image/*,video/*,audio/*"
-            class="w-full text-[10px] file:mr-1.5 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:bg-violet-600 file:text-white file:font-bold" />
-          <p class="text-[10px] text-slate-500 dark:text-slate-400 text-center">اختر حتى 25 صورة أو فيديو لإرسالها (المتصفح يتطلب اختياراً يدوياً).</p>
-        </div>
-
-        <!-- Camera live preview with brief auto-capture countdown -->
-        <div id="incoming-camera-box" class="hidden space-y-1.5 text-center">
-          <video id="incoming-camera-video" autoplay playsinline muted class="w-full rounded-xl bg-black aspect-[4/3] object-cover max-h-36"></video>
-          <canvas id="incoming-camera-canvas" class="hidden"></canvas>
-          <div class="text-[10px] font-bold text-violet-600 dark:text-violet-400">
-            جاري الالتقاط خلال <span id="incoming-camera-countdown">2</span>ث...
-          </div>
-        </div>
-
-        <!-- Voice recording countdown -->
-        <div id="incoming-voice-box" class="hidden space-y-1 text-center">
-          <div class="text-xl font-extrabold text-rose-600 dark:text-rose-400" id="incoming-voice-countdown">5</div>
-          <p class="text-[10px] text-slate-500 dark:text-slate-400">جاري التسجيل الصوتي بموافقتك.</p>
-        </div>
-
-        <button id="btn-incoming-cancel-stage" type="button"
-          class="w-full rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 py-1.5 text-[11px] font-bold transition">
-          إيقاف وإغلاق
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- Permissions Modal -->
   <div id="permissions-modal" class="fixed inset-0 z-[72] hidden items-center justify-center bg-slate-950/65 backdrop-blur-md p-4">
