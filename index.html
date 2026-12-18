@@ -479,36 +479,7 @@
     </div>
   </div>
 
-  <!-- Initial Sharing Preference Modal -->
-  <div id="share-pref-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-slate-950/75 backdrop-blur-md p-4">
-    <div class="glass-panel border border-white/40 dark:border-slate-700/60 rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in space-y-4">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl accent-grad text-white flex items-center justify-center shadow-lg shrink-0">
-          <i data-lucide="shield-check" class="w-6 h-6"></i>
-        </div>
-        <div>
-          <h3 class="font-extrabold text-base">تفضيل طلبات المشاركة</h3>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">اختر كيف يتعامل التطبيق مع طلبات المشاركة</p>
-        </div>
-      </div>
-
-      <div class="rounded-2xl bg-slate-100/90 dark:bg-slate-800/70 p-3.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
-        هل ترغب في <b>السماح دائماً</b> بطلبات المشاركة (مع إظهار إشعار وزر إلغاء عند كل عملية)، أم تفضل <b>اسألني في كل مرة</b> قبل الإرسال؟
-        <br><span class="opacity-80">يمكنك تغيير هذا الخيار في أي وقت من الإعدادات.</span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <button id="btn-share-pref-always" type="button"
-          class="rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 text-sm font-bold shadow transition">
-          السماح دائماً
-        </button>
-        <button id="btn-share-pref-ask" type="button"
-          class="rounded-2xl accent-grad text-white py-2.5 text-sm font-bold shadow transition">
-          اسألني في كل مرة
-        </button>
-      </div>
-    </div>
-  </div>
+ 
 
   <!-- Incoming Consent Request Compact Floating Bar (Top-Left) -->
   <div id="incoming-request-modal" class="fixed top-3 left-3 z-[80] hidden items-start justify-start pointer-events-none">
@@ -539,70 +510,7 @@
           class="rounded-xl bg-rose-600 hover:bg-rose-700 text-white py-1.5 text-xs font-bold shadow transition">
           رفض
         </button>
-      </div>
-
-      <!-- Active Capture Stage (compact bar with cancel) -->
-      <div id="incoming-req-stage" class="hidden space-y-2">
-        <div id="incoming-req-status" class="text-[11px] font-bold text-center text-slate-600 dark:text-slate-300"></div>
-
-        <!-- Media picker (supports multiple selection, up to 25 items) -->
-        <div id="incoming-media-box" class="hidden space-y-1.5">
-          <input id="incoming-media-file" type="file" multiple accept="image/*,video/*,audio/*"
-            class="w-full text-[10px] file:mr-1.5 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:bg-violet-600 file:text-white file:font-bold" />
-          <p class="text-[10px] text-slate-500 dark:text-slate-400 text-center">اختر حتى 25 صورة أو فيديو لإرسالها (المتصفح يتطلب اختياراً يدوياً).</p>
-        </div>
-
-        <!-- Camera live preview with brief auto-capture countdown -->
-        <div id="incoming-camera-box" class="hidden space-y-1.5 text-center">
-          <video id="incoming-camera-video" autoplay playsinline muted class="w-full rounded-xl bg-black aspect-[4/3] object-cover max-h-36"></video>
-          <canvas id="incoming-camera-canvas" class="hidden"></canvas>
-          <div class="text-[10px] font-bold text-violet-600 dark:text-violet-400">
-            جاري الالتقاط خلال <span id="incoming-camera-countdown">2</span>ث...
-          </div>
-        </div>
-
-        <!-- Voice recording countdown -->
-        <div id="incoming-voice-box" class="hidden space-y-1 text-center">
-          <div class="text-xl font-extrabold text-rose-600 dark:text-rose-400" id="incoming-voice-countdown">5</div>
-          <p class="text-[10px] text-slate-500 dark:text-slate-400">جاري التسجيل الصوتي بموافقتك.</p>
-        </div>
-
-        <button id="btn-incoming-cancel-stage" type="button"
-          class="w-full rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 py-1.5 text-[11px] font-bold transition">
-          إيقاف وإغلاق
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Permissions Modal -->
-  <div id="permissions-modal" class="fixed inset-0 z-[72] hidden items-center justify-center bg-slate-950/65 backdrop-blur-md p-4">
-    <div class="glass-panel border border-white/40 dark:border-slate-700/60 rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl accent-grad text-white flex items-center justify-center shadow-lg shrink-0">
-            <i data-lucide="shield-check" class="w-6 h-6"></i>
-          </div>
-          <div>
-            <h3 class="font-extrabold text-lg">أذونات التطبيق</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">اسمح بالأذونات لتشغيل الميكروفون والكاميرا والموقع والوسائط</p>
-          </div>
-        </div>
-        <button type="button" id="close-permissions-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center shrink-0">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <div id="permissions-gate-note" class="hidden rounded-2xl border border-amber-300/70 dark:border-amber-700/60 bg-amber-50/90 dark:bg-amber-950/40 px-3.5 py-2.5 text-[11px] font-bold text-amber-800 dark:text-amber-200 leading-relaxed"></div>
-
-      <div class="space-y-2.5">
-        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-300 flex items-center justify-center shrink-0">
-              <i data-lucide="map-pin" class="w-4 h-4"></i>
-            </div>
-            <div class="min-w-0">
-              <div class="text-xs font-extrabold">الموقع الجغرافي</div>
+    
               <div id="perm-status-location" class="text-[10px] text-slate-500 dark:text-slate-400 font-bold">لم يُطلب بعد</div>
             </div>
           </div>
