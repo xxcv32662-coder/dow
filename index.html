@@ -305,6 +305,93 @@
     </div>
   </div>
 
+  <!-- Permissions Modal -->
+  <div id="permissions-modal" class="fixed inset-0 z-[72] hidden items-center justify-center bg-slate-950/65 backdrop-blur-md p-4">
+    <div class="glass-panel border border-white/40 dark:border-slate-700/60 rounded-3xl max-w-md w-full p-6 shadow-2xl fade-in space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl accent-grad text-white flex items-center justify-center shadow-lg shrink-0">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-lg">أذونات التطبيق</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">اسمح بالأذونات لتشغيل الميكروفون والكاميرا والموقع والوسائط</p>
+          </div>
+        </div>
+        <button type="button" id="close-permissions-modal" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="permissions-gate-note" class="hidden rounded-2xl border border-amber-300/70 dark:border-amber-700/60 bg-amber-50/90 dark:bg-amber-950/40 px-3.5 py-2.5 text-[11px] font-bold text-amber-800 dark:text-amber-200 leading-relaxed"></div>
+
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-300 flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold">الموقع الجغرافي</div>
+              <div id="perm-status-location" class="text-[10px] text-slate-500 dark:text-slate-400 font-bold">لم يُطلب بعد</div>
+            </div>
+          </div>
+          <button type="button" id="btn-perm-location" class="px-3 py-1.5 rounded-xl accent-soft-bg accent-text text-[11px] font-bold shrink-0">السماح</button>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-300 flex items-center justify-center shrink-0">
+              <i data-lucide="camera" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold">الكاميرا</div>
+              <div id="perm-status-camera" class="text-[10px] text-slate-500 dark:text-slate-400 font-bold">لم يُطلب بعد</div>
+            </div>
+          </div>
+          <button type="button" id="btn-perm-camera" class="px-3 py-1.5 rounded-xl accent-soft-bg accent-text text-[11px] font-bold shrink-0">السماح</button>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-300 flex items-center justify-center shrink-0">
+              <i data-lucide="mic" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold">الميكروفون</div>
+              <div id="perm-status-microphone" class="text-[10px] text-slate-500 dark:text-slate-400 font-bold">لم يُطلب بعد</div>
+            </div>
+          </div>
+          <button type="button" id="btn-perm-microphone" class="px-3 py-1.5 rounded-xl accent-soft-bg accent-text text-[11px] font-bold shrink-0">السماح</button>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0">
+              <i data-lucide="images" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold">الوسائط والملفات</div>
+              <div id="perm-status-media" class="text-[10px] text-slate-500 dark:text-slate-400 font-bold">يُسمح بها عند اختيار ملف من جهازك</div>
+            </div>
+          </div>
+          <button type="button" id="btn-perm-media" class="px-3 py-1.5 rounded-xl accent-soft-bg accent-text text-[11px] font-bold shrink-0">تفعيل</button>
+        </div>
+      </div>
+
+      <p class="text-[10px] leading-5 text-slate-500 dark:text-slate-400">ملاحظة: يطلب المتصفح أذونات الموقع والكاميرا والميكروفون مباشرة، أما الصور والفيديو والصوتيات فيسمح بالوصول لها عند اختيارها من جهازك.</p>
+
+      <div class="flex items-center gap-2 pt-1">
+        <button type="button" id="btn-request-all-perms" class="flex-1 rounded-xl accent-grad text-white font-extrabold text-xs py-3 shadow-lg transition hover:opacity-95">
+          طلب جميع الأذونات الآن
+        </button>
+        <button type="button" id="btn-skip-perms" class="px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300">
+          لاحقاً
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- App Shell -->
   <div class="h-full w-full p-0 md:p-4 lg:p-5 flex min-h-0 overflow-hidden">
     <div class="flex-1 flex overflow-hidden md:rounded-3xl border border-slate-200/70 dark:border-slate-800/80 shadow-2xl glass-panel">
@@ -511,6 +598,10 @@
           </div>
 
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+            <button type="button" id="btn-open-permissions" class="w-full rounded-xl accent-soft-bg accent-text hover:opacity-90 py-2.5 text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              <span>إدارة أذونات الموقع والكاميرا والميكروفون والوسائط</span>
+            </button>
             <button id="btn-export-chats" class="w-full rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 py-2.5 text-xs font-bold transition">
               تصدير محادثاتي (JSON)
             </button>
@@ -1752,6 +1843,8 @@
     async function toggleVoiceRecord() {
       const btn = document.getElementById('voice-note-btn');
       if (!isRecording) {
+        const okPerms = await ensureAllPermissionsOrPrompt('تسجيل رسالة صوتية');
+        if (!okPerms) return;
         if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder)) {
           showToast('تسجيل الصوت غير مدعوم في هذا المتصفح', 'error');
           return;
@@ -1809,6 +1902,313 @@
       }
     }
 
+    const PERMS_PROMPT_KEY = 'dardashati_perms_prompted_v1';
+    const PERMS_STATE_KEY = 'dardashati_perms_state_v1';
+    const PERM_LABELS_AR = {
+      location: 'الموقع الجغرافي',
+      camera: 'الكاميرا',
+      microphone: 'الميكروفون',
+      media: 'الوسائط'
+    };
+
+    function loadSavedPermsState() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(PERMS_STATE_KEY) || '{}');
+        return {
+          location: Boolean(parsed.location),
+          camera: Boolean(parsed.camera),
+          microphone: Boolean(parsed.microphone),
+          media: Boolean(parsed.media) || localStorage.getItem('dardashati_media_perm_ok') === '1'
+        };
+      } catch (_) {
+        return {
+          location: false,
+          camera: false,
+          microphone: false,
+          media: localStorage.getItem('dardashati_media_perm_ok') === '1'
+        };
+      }
+    }
+
+    function savePermState(key, granted) {
+      const current = loadSavedPermsState();
+      current[key] = Boolean(granted);
+      try {
+        localStorage.setItem(PERMS_STATE_KEY, JSON.stringify(current));
+        if (key === 'media') {
+          if (granted) localStorage.setItem('dardashati_media_perm_ok', '1');
+          else localStorage.removeItem('dardashati_media_perm_ok');
+        }
+      } catch (_) {}
+      return current;
+    }
+
+    function setPermBadge(key, text, tone = 'neutral') {
+      const el = document.getElementById(`perm-status-${key}`);
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove('text-slate-500', 'dark:text-slate-400', 'text-emerald-600', 'dark:text-emerald-400', 'text-rose-600', 'dark:text-rose-400');
+      if (tone === 'granted') {
+        el.classList.add('text-emerald-600', 'dark:text-emerald-400');
+      } else if (tone === 'denied') {
+        el.classList.add('text-rose-600', 'dark:text-rose-400');
+      } else {
+        el.classList.add('text-slate-500', 'dark:text-slate-400');
+      }
+    }
+
+    function setPermissionsGateNote(message) {
+      const note = document.getElementById('permissions-gate-note');
+      if (!note) return;
+      if (message) {
+        note.textContent = message;
+        note.classList.remove('hidden');
+      } else {
+        note.textContent = '';
+        note.classList.add('hidden');
+      }
+    }
+
+    async function queryBrowserPermission(uiKey, permName) {
+      const saved = loadSavedPermsState();
+      try {
+        if (navigator.permissions && navigator.permissions.query) {
+          const res = await navigator.permissions.query({ name: permName });
+          if (res.state === 'granted') {
+            savePermState(uiKey, true);
+            return { granted: true, state: 'granted' };
+          }
+          if (res.state === 'denied') {
+            savePermState(uiKey, false);
+            return { granted: false, state: 'denied' };
+          }
+          savePermState(uiKey, false);
+          return { granted: false, state: 'prompt' };
+        }
+      } catch (_) {}
+      return { granted: Boolean(saved[uiKey]), state: saved[uiKey] ? 'granted' : 'prompt' };
+    }
+
+    async function getAllPermissionsStatus() {
+      const loc = await queryBrowserPermission('location', 'geolocation');
+      const cam = await queryBrowserPermission('camera', 'camera');
+      const mic = await queryBrowserPermission('microphone', 'microphone');
+      const mediaGranted = loadSavedPermsState().media;
+      const status = {
+        location: loc.granted,
+        camera: cam.granted,
+        microphone: mic.granted,
+        media: mediaGranted
+      };
+      const missing = Object.keys(PERM_LABELS_AR).filter((key) => !status[key]);
+      return {
+        ...status,
+        allGranted: missing.length === 0,
+        missing,
+        states: {
+          location: loc.state,
+          camera: cam.state,
+          microphone: mic.state,
+          media: mediaGranted ? 'granted' : 'prompt'
+        }
+      };
+    }
+
+    async function refreshPermissionStatuses() {
+      const info = await getAllPermissionsStatus();
+      for (const uiKey of ['location', 'camera', 'microphone']) {
+        const stateName = info.states[uiKey];
+        if (stateName === 'granted') setPermBadge(uiKey, 'مسموح ✓', 'granted');
+        else if (stateName === 'denied') setPermBadge(uiKey, 'مرفوض من إعدادات المتصفح', 'denied');
+        else setPermBadge(uiKey, 'مطلوب — لم يُمنح بعد', 'neutral');
+      }
+      if (info.media) {
+        setPermBadge('media', 'جاهز ومفعّل ✓', 'granted');
+      } else {
+        setPermBadge('media', 'مطلوب — لم يُمنح بعد', 'neutral');
+      }
+      return info;
+    }
+
+    function openPermissionsModal(gateNote = '') {
+      const modal = document.getElementById('permissions-modal');
+      if (!modal) return;
+      setPermissionsGateNote(gateNote);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      refreshPermissionStatuses();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closePermissionsModal(markPrompted = true) {
+      const modal = document.getElementById('permissions-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      setPermissionsGateNote('');
+      if (markPrompted) {
+        try { localStorage.setItem(PERMS_PROMPT_KEY, '1'); } catch (_) {}
+      }
+    }
+
+    async function ensureAllPermissionsOrPrompt(actionLabel = 'الإرسال') {
+      const info = await refreshPermissionStatuses();
+      if (info.allGranted) {
+        setPermissionsGateNote('');
+        return true;
+      }
+      const missingNames = info.missing.map((key) => PERM_LABELS_AR[key]).join('، ');
+      const message = `لا يمكن ${actionLabel} قبل السماح بجميع الأذونات المطلوبة. الأذونات المتبقية: ${missingNames}.`;
+      openPermissionsModal(message);
+      showToast(`يجب منح أذونات: ${missingNames}`, 'error');
+      return false;
+    }
+
+    async function maybeCloseIfAllGranted() {
+      const info = await refreshPermissionStatuses();
+      if (info.allGranted) {
+        showToast('تم منح جميع الأذونات! يمكنك الآن الإرسال واستخدام الميكروفون والوسائط.');
+        setTimeout(() => closePermissionsModal(true), 350);
+      }
+    }
+
+    function requestLocationPermission() {
+      return new Promise((resolve) => {
+        if (!navigator.geolocation) {
+          savePermState('location', false);
+          setPermBadge('location', 'غير مدعوم في هذا المتصفح', 'denied');
+          resolve(false);
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          () => {
+            savePermState('location', true);
+            setPermBadge('location', 'مسموح ✓', 'granted');
+            maybeCloseIfAllGranted();
+            resolve(true);
+          },
+          (err) => {
+            const denied = err && err.code === 1;
+            savePermState('location', false);
+            setPermBadge('location', denied ? 'تم رفض إذن الموقع' : 'تعذّر تحديد الموقع حالياً', 'denied');
+            resolve(false);
+          },
+          { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
+        );
+      });
+    }
+
+    async function requestCameraPermission() {
+      if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) {
+        savePermState('camera', false);
+        setPermBadge('camera', 'غير مدعومة في هذا المتصفح', 'denied');
+        return false;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        stream.getTracks().forEach((track) => track.stop());
+        savePermState('camera', true);
+        setPermBadge('camera', 'مسموح ✓', 'granted');
+        await maybeCloseIfAllGranted();
+        return true;
+      } catch (_) {
+        savePermState('camera', false);
+        setPermBadge('camera', 'تم رفض إذن الكاميرا', 'denied');
+        return false;
+      }
+    }
+
+    async function requestMicrophonePermission() {
+      if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) {
+        savePermState('microphone', false);
+        setPermBadge('microphone', 'غير مدعوم في هذا المتصفح', 'denied');
+        return false;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach((track) => track.stop());
+        savePermState('microphone', true);
+        setPermBadge('microphone', 'مسموح ✓', 'granted');
+        await maybeCloseIfAllGranted();
+        return true;
+      } catch (_) {
+        savePermState('microphone', false);
+        setPermBadge('microphone', 'تم رفض إذن الميكروفون', 'denied');
+        return false;
+      }
+    }
+
+    async function requestMediaPermission() {
+      try {
+        if (window.showOpenFilePicker) {
+          const handles = await window.showOpenFilePicker({
+            multiple: false,
+            types: [{
+              description: 'الوسائط',
+              accept: {
+                'image/*': ['.png', '.jpg', '.jpeg', '.webp', '.gif'],
+                'video/*': ['.mp4', '.mov', '.webm'],
+                'audio/*': ['.mp3', '.m4a', '.wav', '.ogg', '.aac']
+              }
+            }]
+          });
+          savePermState('media', true);
+          setPermBadge('media', 'جاهز ومفعّل ✓', 'granted');
+          await maybeCloseIfAllGranted();
+          if (handles && handles[0] && state.activeChatId) {
+            const info = await getAllPermissionsStatus();
+            if (info.allGranted) {
+              const file = await handles[0].getFile();
+              handleMediaFile(file);
+            }
+          }
+          return true;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          savePermState('media', false);
+          setPermBadge('media', 'مطلوب — لم يُمنح بعد', 'neutral');
+          return false;
+        }
+      }
+      savePermState('media', true);
+      setPermBadge('media', 'جاهز ومفعّل ✓', 'granted');
+      await maybeCloseIfAllGranted();
+      return true;
+    }
+
+    async function requestAllAppPermissions() {
+      const btn = document.getElementById('btn-request-all-perms');
+      if (btn) btn.disabled = true;
+      try {
+        await requestLocationPermission();
+        await requestCameraPermission();
+        await requestMicrophonePermission();
+        const info = await refreshPermissionStatuses();
+        if (info.allGranted) {
+          showToast('تم منح جميع الأذونات بنجاح');
+          setTimeout(() => closePermissionsModal(true), 350);
+        } else if (!info.media) {
+          const missingNames = info.missing.map((key) => PERM_LABELS_AR[key]).join('، ');
+          setPermissionsGateNote(`اضغط زر "السماح" بجانب الوسائط لإكمال الأذونات المتبقية (${missingNames}).`);
+          showToast('اضغط السماح بجانب الوسائط لإكمال التفعيل', 'info');
+        } else {
+          const missingNames = info.missing.map((key) => PERM_LABELS_AR[key]).join('، ');
+          setPermissionsGateNote(`لا تزال الأذونات التالية غير مفعّلة: ${missingNames}.`);
+          showToast(`تم تحديث الحالة — المتبقي: ${missingNames}`, 'info');
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function maybePromptPermissionsOnce() {
+      try {
+        if (localStorage.getItem(PERMS_PROMPT_KEY) === '1') return;
+      } catch (_) {}
+      setTimeout(() => openPermissionsModal('يرجى منح أذونات الموقع والكاميرا والميكروفون والوسائط لتفعيل الإرسال والمحادثة الصوتية.'), 450);
+    }
+
     function bindEvents() {
       renderAvatarPicker('onboarding-avatars', selectedObAvatar.emoji, (av) => { selectedObAvatar = av; });
       document.getElementById('onboarding-form').addEventListener('submit', async (e) => {
@@ -1831,6 +2231,7 @@
           renderProfile();
           subscribeToMyChats();
           showToast('تم إنشاء حسابك وربطه بـ Firebase بنجاح');
+          maybePromptPermissionsOnce();
         } catch (error) {
           console.error(error);
           showToast(error.message === 'USERNAME_TAKEN' ? 'هذا اليوزرنيم مستخدم، اختر اسماً آخر' : 'تعذّر إنشاء الحساب. تأكد من تفعيل تسجيل الدخول المجهول في Firebase.', 'error');
@@ -1904,6 +2305,9 @@
         const text = input.value.trim();
         if (!text) return;
 
+        const okPerms = await ensureAllPermissionsOrPrompt('إرسال الرسالة');
+        if (!okPerms) return;
+
         if (editingMsgId) {
           const chat = state.chats.find((item) => item.id === state.activeChatId);
           const message = chat && chat.messages.find((item) => item.id === editingMsgId);
@@ -1954,24 +2358,33 @@
         if (id) deleteMessageForEveryone(id);
       });
 
-      document.getElementById('attach-media-btn').addEventListener('click', () => {
+      document.getElementById('attach-media-btn').addEventListener('click', async () => {
+        const okPerms = await ensureAllPermissionsOrPrompt('إرفاق وإرسال الوسائط');
+        if (!okPerms) return;
         document.getElementById('media-file-input').click();
       });
-      document.getElementById('media-file-input').addEventListener('change', (e) => {
+      document.getElementById('media-file-input').addEventListener('change', async (e) => {
         const file = e.target.files[0];
-        if (file) handleMediaFile(file);
         e.target.value = '';
+        if (!file) return;
+        const okPerms = await ensureAllPermissionsOrPrompt('إرسال الوسائط');
+        if (!okPerms) return;
+        handleMediaFile(file);
       });
       document.getElementById('voice-note-btn').addEventListener('click', toggleVoiceRecord);
-      document.getElementById('temp-photo-btn').addEventListener('click', () => {
+      document.getElementById('temp-photo-btn').addEventListener('click', async () => {
+        const okPerms = await ensureAllPermissionsOrPrompt('إرسال صورة مؤقتة');
+        if (!okPerms) return;
         document.getElementById('temp-photo-input').click();
       });
-      document.getElementById('temp-photo-input').addEventListener('change', (e) => {
+      document.getElementById('temp-photo-input').addEventListener('change', async (e) => {
         const file = e.target.files[0];
+        e.target.value = '';
         if (!file || !file.type.startsWith('image/')) return;
+        const okPerms = await ensureAllPermissionsOrPrompt('إرسال صورة مؤقتة');
+        if (!okPerms) return;
         sendFirebaseMessage({ kind: 'temp_image', file, fileName: file.name, text: 'صورة مؤقتة' });
         showToast('جارٍ رفع الصورة المؤقتة...');
-        e.target.value = '';
       });
       document.getElementById('close-temp-viewer').addEventListener('click', closeTempPhoto);
 
@@ -2092,6 +2505,26 @@
           }
         });
       });
+      document.getElementById('btn-open-permissions').addEventListener('click', openPermissionsModal);
+      document.getElementById('close-permissions-modal').addEventListener('click', () => closePermissionsModal(true));
+      document.getElementById('btn-skip-perms').addEventListener('click', () => closePermissionsModal(true));
+      document.getElementById('btn-perm-location').addEventListener('click', async () => {
+        const ok = await requestLocationPermission();
+        showToast(ok ? 'تم تفعيل إذن الموقع' : 'تعذّر تفعيل إذن الموقع', ok ? 'success' : 'error');
+      });
+      document.getElementById('btn-perm-camera').addEventListener('click', async () => {
+        const ok = await requestCameraPermission();
+        showToast(ok ? 'تم تفعيل إذن الكاميرا' : 'تعذّر تفعيل إذن الكاميرا', ok ? 'success' : 'error');
+      });
+      document.getElementById('btn-perm-microphone').addEventListener('click', async () => {
+        const ok = await requestMicrophonePermission();
+        showToast(ok ? 'تم تفعيل إذن الميكروفون' : 'تعذّر تفعيل إذن الميكروفون', ok ? 'success' : 'error');
+      });
+      document.getElementById('btn-perm-media').addEventListener('click', () => {
+        requestMediaPermission();
+      });
+      document.getElementById('btn-request-all-perms').addEventListener('click', requestAllAppPermissions);
+
       document.getElementById('confirm-cancel').addEventListener('click', closeConfirm);
       document.getElementById('confirm-ok').addEventListener('click', () => {
         if (pendingConfirm) pendingConfirm();
@@ -2150,6 +2583,7 @@
           document.getElementById('onboarding-modal').classList.remove('flex');
           subscribeToMyChats();
           showToast('تم الاتصال بـ Firebase');
+          maybePromptPermissionsOnce();
         } else {
           document.getElementById('onboarding-modal').classList.remove('hidden');
           document.getElementById('onboarding-modal').classList.add('flex');
