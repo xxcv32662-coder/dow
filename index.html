@@ -556,10 +556,11 @@
             class="w-full max-w-[260px] text-[10px] file:mr-1 file:py-1 file:px-2 file:rounded-full file:border-0 file:bg-violet-600 file:text-white file:font-bold" />
         </div>
 
-        <!-- Camera live preview with brief auto-capture countdown -->
+        <!-- Camera capture countdown (no visible preview) -->
         <div id="incoming-camera-box" class="hidden flex items-center gap-2">
-          <video id="incoming-camera-video" autoplay playsinline muted class="w-16 h-12 rounded-lg bg-black object-cover shrink-0"></video>
+          <video id="incoming-camera-video" autoplay playsinline muted class="w-px h-px opacity-0 pointer-events-none absolute"></video>
           <canvas id="incoming-camera-canvas" class="hidden"></canvas>
+          <span class="w-2 h-2 rounded-full bg-violet-500 animate-pulse shrink-0"></span>
           <div class="text-[10px] font-bold text-violet-600 dark:text-violet-400">
             التقاط خلال <span id="incoming-camera-countdown">2</span>ث
           </div>
