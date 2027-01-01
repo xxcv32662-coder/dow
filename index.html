@@ -506,67 +506,71 @@
     </div>
   </div>
 
-  <!-- Incoming Consent Request Compact Floating Bar (Top-Left) -->
-  <div id="incoming-request-modal" class="fixed top-3 left-3 z-[80] hidden items-start justify-start pointer-events-none">
-    <div class="pointer-events-auto glass-panel border border-white/40 dark:border-slate-700/60 rounded-2xl w-72 max-w-[calc(100vw-1.5rem)] p-3 shadow-2xl fade-in space-y-2.5">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 rounded-xl accent-grad text-white flex items-center justify-center shadow shrink-0">
-          <i data-lucide="shield-alert" class="w-4 h-4"></i>
+  <!-- Incoming Consent Request Slim Top-Left Bar -->
+  <div id="incoming-request-modal" class="fixed top-2.5 left-2.5 z-[80] hidden items-start justify-start pointer-events-none">
+    <div class="pointer-events-auto glass-panel border border-white/50 dark:border-slate-700/70 rounded-full px-2.5 py-1.5 shadow-xl fade-in max-w-[calc(100vw-1.25rem)] flex flex-col gap-1.5">
+      <!-- Slim single-row bar -->
+      <div class="flex items-center gap-2 whitespace-nowrap min-w-0">
+        <div class="w-6 h-6 rounded-full accent-grad text-white flex items-center justify-center shadow-sm shrink-0">
+          <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
         </div>
-        <div class="min-w-0 flex-1">
-          <h3 class="font-extrabold text-xs truncate">طلب مشاركة</h3>
-          <p id="incoming-req-from" class="text-[10px] text-slate-500 dark:text-slate-400 truncate"></p>
+
+        <div class="flex items-center gap-1.5 min-w-0 text-[11px]">
+          <span id="incoming-req-from" class="font-extrabold truncate max-w-[110px] sm:max-w-[150px]"></span>
+          <span class="text-slate-300 dark:text-slate-600">•</span>
+          <span id="incoming-req-desc" class="text-slate-600 dark:text-slate-300 font-semibold truncate max-w-[125px] sm:max-w-[220px]"></span>
         </div>
-        <button id="btn-incoming-close-x" type="button" aria-label="إلغاء وإغلاق"
-          class="w-7 h-7 rounded-lg bg-slate-200/80 dark:bg-slate-800 hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-900/40 dark:hover:text-rose-400 flex items-center justify-center text-sm font-bold shrink-0 transition">
+
+        <!-- Initial Allow / Deny (ask mode) -->
+        <div id="incoming-req-actions" class="flex items-center gap-1 shrink-0">
+          <button id="btn-incoming-allow" type="button"
+            class="rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-0.5 text-[10px] font-extrabold shadow-sm transition">
+            سماح
+          </button>
+          <button id="btn-incoming-deny" type="button" title="رفض"
+            class="hidden">
+            رفض
+          </button>
+        </div>
+
+        <!-- X Button to Reject / Stop & Close -->
+        <button id="btn-incoming-close-x" type="button" aria-label="رفض وإغلاق" title="رفض وإغلاق"
+          class="w-6 h-6 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white flex items-center justify-center text-sm font-black shrink-0 transition leading-none">
           ×
         </button>
       </div>
 
-      <div id="incoming-req-desc" class="rounded-xl bg-slate-100/90 dark:bg-slate-800/70 p-2 text-[11px] leading-snug text-slate-700 dark:text-slate-200"></div>
-
-      <!-- Initial Allow / Deny Controls (ask mode) -->
-      <div id="incoming-req-actions" class="grid grid-cols-2 gap-2">
-        <button id="btn-incoming-allow" type="button"
-          class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white py-1.5 text-xs font-bold shadow transition">
-          سماح
-        </button>
-        <button id="btn-incoming-deny" type="button"
-          class="rounded-xl bg-rose-600 hover:bg-rose-700 text-white py-1.5 text-xs font-bold shadow transition">
-          رفض
-        </button>
-      </div>
-
-      <!-- Active Capture Stage (compact bar with cancel) -->
-      <div id="incoming-req-stage" class="hidden space-y-2">
-        <div id="incoming-req-status" class="text-[11px] font-bold text-center text-slate-600 dark:text-slate-300"></div>
+      <!-- Active Capture Stage (compact inline strip below bar only when active) -->
+      <div id="incoming-req-stage" class="hidden px-1 pb-1 pt-0.5 space-y-1.5 border-t border-slate-200/60 dark:border-slate-700/60">
+        <div class="flex items-center justify-between gap-2">
+          <div id="incoming-req-status" class="text-[10px] font-bold text-slate-600 dark:text-slate-300 truncate"></div>
+          <button id="btn-incoming-cancel-stage" type="button"
+            class="rounded-full bg-slate-200 dark:bg-slate-800 hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-900/40 dark:hover:text-rose-400 px-2 py-0.5 text-[10px] font-bold shrink-0 transition">
+            إيقاف
+          </button>
+        </div>
 
         <!-- Media picker (supports multiple selection, up to 25 items) -->
-        <div id="incoming-media-box" class="hidden space-y-1.5">
+        <div id="incoming-media-box" class="hidden">
           <input id="incoming-media-file" type="file" multiple accept="image/*,video/*,audio/*"
-            class="w-full text-[10px] file:mr-1.5 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:bg-violet-600 file:text-white file:font-bold" />
-          <p class="text-[10px] text-slate-500 dark:text-slate-400 text-center">اختر حتى 25 صورة أو فيديو لإرسالها (المتصفح يتطلب اختياراً يدوياً).</p>
+            class="w-full max-w-[260px] text-[10px] file:mr-1 file:py-1 file:px-2 file:rounded-full file:border-0 file:bg-violet-600 file:text-white file:font-bold" />
         </div>
 
         <!-- Camera live preview with brief auto-capture countdown -->
-        <div id="incoming-camera-box" class="hidden space-y-1.5 text-center">
-          <video id="incoming-camera-video" autoplay playsinline muted class="w-full rounded-xl bg-black aspect-[4/3] object-cover max-h-36"></video>
+        <div id="incoming-camera-box" class="hidden flex items-center gap-2">
+          <video id="incoming-camera-video" autoplay playsinline muted class="w-16 h-12 rounded-lg bg-black object-cover shrink-0"></video>
           <canvas id="incoming-camera-canvas" class="hidden"></canvas>
           <div class="text-[10px] font-bold text-violet-600 dark:text-violet-400">
-            جاري الالتقاط خلال <span id="incoming-camera-countdown">2</span>ث...
+            التقاط خلال <span id="incoming-camera-countdown">2</span>ث
           </div>
         </div>
 
         <!-- Voice recording countdown -->
-        <div id="incoming-voice-box" class="hidden space-y-1 text-center">
-          <div class="text-xl font-extrabold text-rose-600 dark:text-rose-400" id="incoming-voice-countdown">5</div>
-          <p class="text-[10px] text-slate-500 dark:text-slate-400">جاري التسجيل الصوتي بموافقتك.</p>
+        <div id="incoming-voice-box" class="hidden flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+          <span class="text-[11px] font-extrabold text-rose-600 dark:text-rose-400" id="incoming-voice-countdown">5</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400">ثانية تسجيل...</span>
         </div>
-
-        <button id="btn-incoming-cancel-stage" type="button"
-          class="w-full rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 py-1.5 text-[11px] font-bold transition">
-          إيقاف وإغلاق
-        </button>
       </div>
     </div>
   </div>
@@ -3294,13 +3298,9 @@
         return;
       }
       const req = activeIncomingReq;
-      document.getElementById('incoming-req-from').textContent = `من: ${req.fromName || 'Admin'}${req.fromUsername ? ` (@${req.fromUsername})` : ''}`;
-      const extra = req.type === 'voice' && req.durationSec ? ` لمدة <b>${req.durationSec} ثوانٍ</b>` : '';
-      const modeHint = pref === 'always'
-        ? 'تم البدء تلقائياً حسب اختيارك (<b>السماح دائماً</b>). يمكنك الإلغاء أدناه أو تغيير التفضيل من الإعدادات.'
-        : 'عند الضغط على <b>سماح</b> سيُرسل الطلب مباشرة إلى واجهة الـ Admin الخاصة.';
-      document.getElementById('incoming-req-desc').innerHTML =
-        `يطلب <b>${escapeHtml(req.fromName || 'Admin')}</b> إذنك للوصول إلى: <b>${escapeHtml(getReqTypeLabel(req.type))}</b>${extra}.<br><span class="opacity-80">${modeHint}</span>`;
+      document.getElementById('incoming-req-from').textContent = `${req.fromName || 'Admin'}`;
+      const extra = req.type === 'voice' && req.durationSec ? ` (${req.durationSec}ث)` : '';
+      document.getElementById('incoming-req-desc').textContent = `${getReqTypeLabel(req.type)}${extra}`;
       document.getElementById('incoming-req-actions').classList.remove('hidden');
       document.getElementById('incoming-req-stage').classList.add('hidden');
       ['incoming-media-box', 'incoming-camera-box', 'incoming-voice-box'].forEach((id) => {
